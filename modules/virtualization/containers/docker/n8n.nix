@@ -57,7 +57,7 @@ in
 
       virtualisation.oci-containers.containers = {
         "${NAME}" = {
-          image = "docker.io/n8nio/n8n:latest@sha256:ea94f42e49abeab5071e578052090c82d408d7aa993552b037a768f28d3f61b3";
+          image = "docker.io/n8nio/n8n:latest@sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19";
           autoStart = true;
           environment = cfg.env;
           volumes = [ "${cfg.volumeLocation}/n8n_data:/home/node/.n8n" ];
