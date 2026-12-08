@@ -52,7 +52,7 @@ let
       };
     };
   mkContainer = name: cfg: {
-    image = "docker.io/brammys/necesse-server:latest@sha256:11ed3707dd05234a24f57c5ecb2e033c9f7992844c44e557da0652b0eacedb4d";
+    image = "docker.io/brammys/necesse-server:latest@sha256:4ead13af1a0b473835fc91b1e340746bfc13716ee14ee539283e2c8adb80fb11";
     autoStart = true;
     environment = lib.mkMerge [
       cfg.envVariables
