@@ -47,7 +47,7 @@ in
 
       virtualisation.oci-containers.containers = {
         "${NAME}" = {
-          image = "ghcr.io/tailscale/golink:main@sha256:def1fb4c431f83999b750f786a4583bb5a05104dcbe33b14251d40641742c019";
+          image = "ghcr.io/tailscale/golink:main@sha256:c7bd23d468493ff97fc6d1a70ad50913daca585c2c89ce6fb50cced284a82d3e";
           autoStart = true;
           volumes = [ "${cfg.volumeLocation}/data:/home/nonroot" ];
           extraOptions = [
