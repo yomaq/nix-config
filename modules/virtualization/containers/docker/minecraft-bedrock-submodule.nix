@@ -62,7 +62,7 @@ let
       };
     };
   mkContainer = name: cfg: {
-    image = "docker.io/itzg/minecraft-bedrock-server:latest@sha256:185de758d28a8d3d9fc9c92a14afb1d9e7e41d56cc74b99036d19df6dd18298b";
+    image = "docker.io/itzg/minecraft-bedrock-server:latest@sha256:0b9601c0c543b0e47a7fb830c1a385eb6287bac7c6bc655ac239417e89841c02";
     autoStart = true;
     environment = lib.mkMerge [
       cfg.envVariables
