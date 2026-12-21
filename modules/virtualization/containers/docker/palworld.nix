@@ -69,7 +69,7 @@ let
     };
 
   mkContainer = name: cfg: {
-    image = "docker.io/thijsvanloef/palworld-server-docker:latest@sha256:e00fdb67c15d9796831d26a33580360d87c17a8aefb5bb9d0845977941b74a2b";
+    image = "docker.io/thijsvanloef/palworld-server-docker:latest@sha256:dc140f4bc177ea5ccbf14df9658cb2c4bb42756d2986f7a59830740bc1ea4a97";
     autoStart = true;
     environment = lib.mkMerge [
       cfg.envVariables
