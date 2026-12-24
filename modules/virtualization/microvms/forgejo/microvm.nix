@@ -69,20 +69,22 @@ in
     '';
 
     age.secrets.forgejoRunnerToken.file = (inputs.self + /secrets/forgejoRunnerToken.age);
-    # services.gitea-actions-runner = {
-    #   package = pkgs.forgejo-runner;
-    #   instances."default" = {
-    #     enable = true;
-    #     name = "forgejo-nix-runner";
-    #     url = "https://${vmName}.${config.yomaq.tailscale.tailnetName}.ts.net";
-    #     tokenFile = config.age.secrets.forgejoRunnerToken.path;
-    #     labels = [
-    #       "ubuntu-latest:docker://node:latest"
-    #       "nix:docker://nixpkgs/nix-flakes:latest"
-    #       "alpine:docker://alpine:latest"
-    #     ];
-    #   };
-    # };
+    services.forgejo-runner.instances."default" = {
+      enable = true;
+      settings = {
+        runner.labels = [
+          "ubuntu-latest:docker://node:latest"
+          "nix:docker://nixpkgs/nix-flakes:latest"
+          "alpine:docker://alpine:latest"
+        ];
+        server.connections.default = {
+          url = "https://${vmName}.${config.yomaq.tailscale.tailnetName}.ts.net";
+          uuid = "3ecea413-778a-4cd2-91dc-0387b9041046";
+          token = null;
+        };
+      };
+      secrets.server.connections.default.token_url = config.age.secrets.forgejoRunnerToken.path;
+    };
 
     services.caddy = {
       enable = true;
