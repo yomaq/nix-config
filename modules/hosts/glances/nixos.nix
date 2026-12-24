@@ -47,7 +47,7 @@ in
           Type = "simple";
           DynamicUser = true;
           StateDirectory = "glances";
-          ExecStart = "${lib.getExe cfg.package} -w";
+          ExecStart = "${lib.getExe cfg.package} -w -B 0.0.0.0";
           Restart = "on-failure";
         };
       };
@@ -681,7 +681,7 @@ in
                   href = "http://${host}.${tailnetName}.ts.net:61208";
                   widget = {
                     type = "glances";
-                    version = "4";
+                    version = "5";
                     url = "http://${host}.${tailnetName}.ts.net:61208";
                     metric = "cpu";
                   };
@@ -690,7 +690,7 @@ in
                   href = "http://${host}.${tailnetName}.ts.net:61208";
                   widget = {
                     type = "glances";
-                    version = "4";
+                    version = "5";
                     url = "http://${host}.${tailnetName}.ts.net:61208";
                     metric = "memory";
                   };
@@ -699,7 +699,7 @@ in
                   href = "http://${host}.${tailnetName}.ts.net:61208";
                   widget = {
                     type = "glances";
-                    version = "4";
+                    version = "5";
                     url = "http://${host}.${tailnetName}.ts.net:61208";
                     metric = "fs:/persist/save";
                   };
@@ -708,7 +708,7 @@ in
                   href = "http://${host}.${tailnetName}.ts.net:61208";
                   widget = {
                     type = "glances";
-                    version = "4";
+                    version = "5";
                     url = "http://${host}.${tailnetName}.ts.net:61208";
                     metric = "process";
                   };
