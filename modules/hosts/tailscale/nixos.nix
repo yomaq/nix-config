@@ -15,6 +15,7 @@ in
         package = pkgs.unstable.tailscale;
         enable = true;
         authKeyFile = cfg.authKeyFile;
+        authKeyParameters.ephemeral = false;
         extraUpFlags = cfg.extraUpFlags ++ [ "--advertise-tags=tag:lockdown" ];
         useRoutingFeatures = cfg.useRoutingFeatures;
         permitCertUid = "caddy";
