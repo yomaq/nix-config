@@ -54,6 +54,8 @@ in
       };
     };
 
+    services.postgresql.package = pkgs.postgresql_18;
+
     services.caddy = {
       enable = true;
       virtualHosts."${vmName}.${config.yomaq.tailscale.tailnetName}.ts.net".extraConfig = ''

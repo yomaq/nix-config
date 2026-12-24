@@ -31,7 +31,10 @@ in
       optimise.automatic = false;
       settings = {
         # Enable flakes and new 'nix' command
-        experimental-features = "nix-command flakes";
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         # Add community cache
         substituters = [
           "https://nix-community.cachix.org"

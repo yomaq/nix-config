@@ -32,7 +32,7 @@ in
           socket = "${baseDir}/store.socket";
         }
         {
-          source = "/run/agenix";
+          source = "/run/agenix/";
           mountPoint = "/run/agenix";
           tag = "agenix";
           proto = "virtiofs";
