@@ -36,14 +36,12 @@ in
     users.users.nextcloud.uid = 999;
     users.groups.nextcloud.gid = 999;
 
-    environment.etc."nextcloud-admin-pass".text = "asdhasd&!@@SDa";
     age.secrets.nextcloudEnvFile.file = (inputs.self + /secrets/nextcloudEnvFile.age);
     services.nextcloud = {
       enable = true;
       package = pkgs.nextcloud33;
       secretFile = config.age.secrets.nextcloudEnvFile.path;
       hostName = "${vmName}.${config.yomaq.tailscale.tailnetName}.ts.net";
-      config.adminpassFile = "/etc/nextcloud-admin-pass";
       configureRedis = true;
       # webserver comes from the custom nextcloud module in /modules/hosts/nextcloud/nixos.nix
       webserver = "caddy";
@@ -81,7 +79,6 @@ in
       appstoreEnable = true;
       config = {
         dbtype = "mysql";
-        adminuser = "admin";
       };
     };
 
